@@ -71,7 +71,7 @@ This project does not contain multiple UI screens. The entire simulation runs in
 ```text
 space-orbit-dynamics/
 ├── space.py        ← Main simulation: physics engine, RK4 integrator, visualization, and interactive controls
-├── README.md       ← Project documentation and usage guide
+└── README.md       ← Project documentation and usage guide
 ```
 
 ---
