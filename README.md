@@ -1,53 +1,98 @@
-<div align="center">
-  <h1>Space with Explosion: N-Body Gravity Simulator</h1>
-  <p><strong>A realistic, real-time 2D simulation of the Sun-Earth-Moon system with interactive asteroid impacts.</strong></p>
-</div>
+# Space Orbit Dynamics
+
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white&style=flat)](https://www.python.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-1.21%2B-010101?logo=numpy&logoColor=white&style=flat)](https://numpy.org/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-3.5%2B-11557C?logo=matplotlib&logoColor=white&style=flat)](https://matplotlib.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+
+A real-time 2D N-Body gravitational simulator that models the Sun-Earth-Moon system with interactive asteroid impacts, powered by a custom RK4 numerical integrator.
 
 ---
 
-## About the Project
+## Main Features
 
-**Space with Explosion** is a physics-based, interactive graphical simulation built in Python using Matplotlib. It accurately models an N-Body system (primarily focused on the Sun, Earth, and Moon) by implementing a custom numerical integrator (Runge-Kutta 4th order) to solve a system of coupled first-order Ordinary Differential Equations (ODEs). The project is designed for educational and visualization purposes, demonstrating orbital mechanics, real-time total mechanical energy conservation, and dynamic events like hyperbolic asteroid intrusions and explosive collisions.
+- **Custom RK4 Integrator:** A hand-coded 4th-order Runge-Kutta solver for coupled ODEs, avoiding black-box solvers to provide full transparency over the physics engine.
+- **Real-Time Energy Conservation:** Live tracking of total mechanical energy error (ΔE/E₀) to monitor numerical integration accuracy and stability over time.
+- **Dynamic Asteroid Events:** Spawn asteroids on hyperbolic trajectories that interact gravitationally with planets and generate animated explosion effects upon collision.
+- **Interactive Controls:** Adjustable sliders for Earth/Moon velocities and integration time step (dt), with buttons to reset, apply stable conditions, or inject asteroids.
+- **Polished Visualization:** Deep-space dark theme with static starfields, glowing halos, atmosphere layers, motion trails, and particle-like explosion animations.
+- **N-Body Gravity Engine:** Full pairwise gravitational interaction between all bodies using Newtonian gravity with softening to prevent singularities.
 
-## Key Features
+---
 
-*   **Real Physics Engine:** Implements a custom RK4 (Runge-Kutta 4th order) integrator, avoiding generic black-box solvers to provide a fully transparent gravitational physics core.
-*   **Energy Conservation Tracking:** Includes a real-time plot of the Total Mechanical Energy error ($\Delta E / E_0$) to monitor the stability and accuracy of the numerical integration over time.
-*   **Dynamic Asteroid Events:** Interactively spawn asteroids from outside the system. Watch them enter on fast hyperbolic trajectories, interact gravitationally with the planets, and generate animated visual explosions upon collision!
-*   **Interactive Controls:** Use sliders to adjust simulation variables like the initial velocities of the Earth and Moon and the integration time step (`dt`). It features a dashboard monitoring physical orbital parameters side-by-side with live metrics.
-*   **Polished Visualization:** Features a deep-space dark theme with static starfields, scalable glowing halos, atmosphere layers, dynamic motion trails for celestial bodies, and dynamic particle-like explosion animations.
+## Pages & Views
 
-## Architecture & Technologies
+This project does not contain multiple UI screens. The entire simulation runs in a single Matplotlib window divided into three panels:
 
-*   **Language:** Python 3
-*   **Core Libraries:** NumPy (for vector math and array manipulation)
-*   **Visualization:** Matplotlib (Pyplot, Animation, Widgets, Patches)
-*   **Integration Method:** Manual 4-stage Runge-Kutta (RK4)
+| View | Description |
+|---|---|
+| **Space View** | Main simulation area displaying the Sun, Earth, Moon, asteroids, orbital trails, and explosion effects on a dark starfield background. |
+| **Energy Panel** | Real-time plot of the relative total mechanical energy error (ΔE/E₀) over simulation time. |
+| **Info Panel** | Displays physical parameters, orbital constants, integrator settings, and live simulation metrics (time and energy error). |
 
-## Installation & Usage Guide
+---
 
-Follow these steps to start the simulation on your local machine:
+## Execution and Development Guide
 
-1. **Open your terminal in the project directory**:
+1. **Clone the repository:**
+
    ```bash
-   cd "space-orbit-dynamics"
+   git clone https://github.com/CamiloAT/space-orbit-dynamics.git
+   cd space-orbit-dynamics
    ```
 
-2. **Install all required dependencies**:
-   Make sure you have Python installed, then run:
+2. **Install dependencies:**
+
+   Make sure you have Python 3.8 or later installed, then run:
+
    ```bash
    pip install numpy matplotlib
    ```
 
-3. **Run the simulation**:
+3. **Run the simulation:**
+
    ```bash
    python space.py
    ```
 
-4. **Interact**:
-   Once the Matplotlib window opens, you can observe the system. Use the bottom sliders to alter the speeds or the computational time step. Click the **Añadir Asteroide** button to spawn an independent body on a hyperbolic trajectory.
+4. **Interact with the simulation:**
+
+   - Use the **bottom sliders** to adjust Earth velocity, Moon velocity, and the integration time step (dt).
+   - Click **Aplicar Cambios** to apply new slider values and restart the simulation.
+   - Click **Condiciones Estables** to reset to default stable orbital parameters.
+   - Click **Añadir Asteroide** to inject an asteroid on a hyperbolic trajectory into the system.
+
+> **Note:** The simulation window must be kept open for the animation to run. Close the window to terminate the program.
 
 ---
-<div align="center">
-  <i>Explore classical mechanics and celestial systems visually.</i>
-</div>
+
+## Project Structure
+
+```text
+space-orbit-dynamics/
+├── space.py        ← Main simulation: physics engine, RK4 integrator, visualization, and interactive controls
+├── README.md       ← Project documentation and usage guide
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Language** | Python 3.8+ |
+| **Numerical Computation** | NumPy (vector math, array manipulation) |
+| **Visualization** | Matplotlib (Pyplot, Animation, Widgets, Patches) |
+| **Integration Method** | Manual 4-stage Runge-Kutta (RK4) |
+| **Physics Model** | Newtonian N-Body Gravity with softening |
+
+---
+
+## Authors
+
+| Name | GitHub |
+|---|---|
+| **Camilo Andres Arias Tenjo** | [@CamiloAT](https://github.com/CamiloAT) |
+| **Jose Luis Ortega Castillo** | [@JoseOrtegaUPTC](https://github.com/JoseOrtegaUPTC) |
+
+*Computer Simulation*
